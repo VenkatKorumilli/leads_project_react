@@ -1,0 +1,30 @@
+import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+
+export const leadsApi = createApi({
+  reducerPath: "leadsApi",
+  baseQuery: fetchBaseQuery({ baseUrl: "http://localhost:4500/api/leads" }),
+  endpoints: (builder) => ({
+    getAllLeads: builder.query({
+      query: () => `/`,
+    }),
+    getLeadDetailsById:builder.query({
+    query:(id)=> `${id}`,
+    }),
+    addNewLead: builder.mutation({
+      query: (lead) => ({
+        url: `/`,
+        method: "POST",
+        body: lead,
+      }),
+  
+    }),
+      deleteLead:builder.mutation({
+     query:(id)=>({
+     url:`/${id}`,
+     method:"DELETE"
+     })
+    }),
+  }),
+});
+
+export const { useGetAllLeadsQuery, useAddNewLeadMutation,useDeleteLeadMutation,useLazyGetAllLeadsQuery,useGetLeadDetailsByIdQuery,useLazyGetLeadDetailsByIdQuery } = leadsApi;
